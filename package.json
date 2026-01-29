@@ -1,0 +1,36 @@
+{
+  "name": "invoice-scheduler-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension for scheduling recurring invoice emails with API integration",
+  "main": "background.js",
+  "scripts": {
+    "test": "echo \"No tests specified\" && exit 0",
+    "lint": "eslint *.js",
+    "format": "prettier --write \"**/*.{js,json,css,html}\"",
+    "build": "echo \"Building extension...\" && npm run format",
+    "watch": "echo \"Development mode - reload extension in chrome://extensions\"",
+    "zip": "zip -r invoice-scheduler-extension.zip . -x '*.git*' 'node_modules/*' '*.zip' 'package*.json'"
+  },
+  "keywords": [
+    "chrome-extension",
+    "invoice",
+    "scheduler",
+    "automation",
+    "email",
+    "recurring"
+  ],
+  "author": "Your Company",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.50.0",
+    "prettier": "^3.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/invoice-scheduler-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/invoice-scheduler-extension/issues"
+  },
+  "homepage": "https://github.com/yourusername/invoice-scheduler-extension#readme"
+}

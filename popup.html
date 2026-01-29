@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Scheduler</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <svg class="icon-wand" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/>
+        </svg>
+        <div>
+          <h1 class="title">Extension Dashboard</h1>
+          <div class="api-status" id="gmailStatus">
+            <span class="status-dot"></span>
+            <span class="status-text">CHECKING...</span>
+          </div>
+        </div>
+      </div>
+      <button class="settings-btn" id="settingsBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v6m0 6v6M5.6 5.6l4.2 4.2m4.2 4.2l4.2 4.2M1 12h6m6 0h6M5.6 18.4l4.2-4.2m4.2-4.2l4.2-4.2"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Gmail Auth Banner (shown when not authenticated) -->
+    <div class="gmail-auth-banner" id="gmailAuthBanner" style="display: none;">
+      <div class="banner-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div class="banner-content">
+        <div class="banner-title">Connect Gmail to Send Invoices</div>
+        <div class="banner-text">Sign in with your Google account to start sending automated invoices</div>
+      </div>
+      <button class="banner-btn" id="connectGmailBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Sign in with Google
+      </button>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">ACTIVE</div>
+        <div class="stat-value" id="activeCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">SENT</div>
+        <div class="stat-value" id="sentCount">0</div>
+      </div>
+    </div>
+
+    <!-- Schedules Section -->
+    <div class="section-header">
+      <h2 class="section-title">RECURRING SCHEDULES</h2>
+      <a href="#" class="view-history" id="viewHistoryBtn">View History</a>
+    </div>
+
+    <div class="schedules-list" id="schedulesList">
+      <!-- Schedules will be dynamically inserted here -->
+    </div>
+
+    <!-- Add Button -->
+    <button class="add-btn" id="addScheduleBtn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+    </button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-page="dashboard">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        <span>DASH</span>
+      </button>
+      <button class="nav-btn" data-page="logs">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>LOGS</span>
+      </button>
+      <button class="nav-btn" data-page="api">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="16 18 22 12 16 6"/>
+          <polyline points="8 6 2 12 8 18"/>
+        </svg>
+        <span>API</span>
+      </button>
+      <button class="nav-btn" data-page="account">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>ACCOUNT</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Create Schedule Modal -->
+  <div class="modal" id="createModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="back-btn" id="backBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <h2>Create Schedule</h2>
+      </div>
+
+      <div class="modal-body">
+        <section class="form-section">
+          <h3 class="section-label">EMAIL DETAILS</h3>
+          
+          <div class="form-group">
+            <label>Recipient Email</label>
+            <input type="email" id="recipientEmail" class="form-input" placeholder="accounting@client.com">
+          </div>
+
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" id="subject" class="form-input" placeholder="Monthly Professional Services Invoice">
+          </div>
+
+          <div class="form-group">
+            <label>Message Body</label>
+            <textarea id="messageBody" class="form-textarea" rows="4" placeholder="Please find your invoice for this month attached. Let us know if you have any questions."></textarea>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3 class="section-label">FREQUENCY</h3>
+          
+          <div class="frequency-tabs">
+            <button class="freq-tab" data-freq="daily">Daily</button>
+            <button class="freq-tab" data-freq="weekly">Weekly</button>
+            <button class="freq-tab active" data-freq="monthly">Monthly</button>
+            <button class="freq-tab" data-freq="custom">Custom</button>
+          </div>
+
+          <div class="schedule-info" id="scheduleInfo">Scheduled for 9:00 AM UTC everyday</div>
+
+          <div class="time-picker" id="timePicker">
+            <label>Send Time</label>
+            <input type="time" id="sendTime" class="form-input" value="09:00">
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3 class="section-label">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+            INVOICE API SETTINGS
+          </h3>
+          
+          <div class="form-group">
+            <label>Endpoint URL</label>
+            <input type="url" id="endpointUrl" class="form-input" placeholder="https://api.yourcompany.com/v1/invoices">
+            <small class="form-hint">Endpoint should return the file content directly.</small>
+          </div>
+
+          <div class="form-group">
+            <label>API Payload</label>
+              <textarea id="apiPayload" class="form-textarea" rows="10" placeholder='{
+"from": "Aaditya Subedi\nPython Consultant\n+977-9867353344\nLalitpur, Nepal",
+
+"to": "Docsumo Pte Ltd\n160 ROBINSON ROAD #20-03\nSINGAPORE - 068914",
+
+"currency": "NPR",
+
+"fields": {"discounts": false, "shipping":false, "tax": "%"},
+
+"items": [{"name": "Python Consultant for February", "quantity": 1, "unit_cost": 000000} ],
+
+"notes": "Banking Details:\nBank Name: NIC ASIA Bank Limited\nBranch: Sau.Pharsatikar\nRupandehi\nAccount number: 9387953331652401\nAccount name: Aaditya Mani Subedi",
+
+"tax": 0
+}
+'></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>API Key (Optional)</label>
+            <input type="password" id="apiKey" class="form-input" placeholder="Enter API key if required">
+          </div>
+
+          <div class="form-group">
+            <label>Schedule Name</label>
+            <input type="text" id="scheduleName" class="form-input" placeholder="Acme Corp (Invoicing)">
+          </div>
+        </section>
+
+        <button class="save-btn" id="saveScheduleBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          Save Schedule
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="modal" id="historyModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="back-btn" id="historyBackBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <h2>Sent History</h2>
+        <button class="menu-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="1"/>
+            <circle cx="12" cy="5" r="1"/>
+            <circle cx="12" cy="19" r="1"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="search-bar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" placeholder="Search by recipient..." id="searchHistory">
+        </div>
+
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all">All Logs</button>
+          <button class="filter-tab" data-filter="success">Success</button>
+          <button class="filter-tab" data-filter="failed">Failed</button>
+        </div>
+
+        <div class="history-list" id="historyList">
+          <!-- History items will be dynamically inserted -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal settings-modal" id="settingsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button class="back-btn" id="settingsBackBtn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <h2>Settings</h2>
+      </div>
+
+      <div class="modal-body">
+        <section class="settings-section">
+          <h3 class="section-label">GMAIL ACCOUNT</h3>
+          
+          <div class="settings-item" id="gmailAccountItem">
+            <div class="settings-item-left">
+              <div class="settings-item-title">Connected Account</div>
+              <div class="settings-item-desc" id="gmailAccountEmail">Not connected</div>
+            </div>
+            <button class="btn-secondary" id="signOutGmailBtn" style="display: none;">Sign Out</button>
+            <button class="btn-secondary" id="signInGmailBtn">Sign In</button>
+          </div>
+
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="settings-item-title">Test Email</div>
+              <div class="settings-item-desc">Send a test email to verify connection</div>
+            </div>
+            <button class="btn-secondary" id="sendTestEmailBtn">Send Test</button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3 class="section-label">DATA & STORAGE</h3>
+          
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="settings-item-title">Clear History</div>
+              <div class="settings-item-desc">Delete all sent email history</div>
+            </div>
+            <button class="btn-secondary btn-danger" id="clearHistoryBtn">Clear</button>
+          </div>
+
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="settings-item-title">Export Data</div>
+              <div class="settings-item-desc">Download schedules and history</div>
+            </div>
+            <button class="btn-secondary" id="exportDataBtn">Export</button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3 class="section-label">ABOUT</h3>
+          
+          <div class="settings-item">
+            <div class="settings-item-left">
+              <div class="settings-item-title">Version</div>
+              <div class="settings-item-desc">Invoice Scheduler Pro</div>
+            </div>
+            <div class="settings-item-value">1.1.0</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

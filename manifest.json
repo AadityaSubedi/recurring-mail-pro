@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Invoice Scheduler Pro",
+  "version": "1.1.0",
+  "description": "Automatically schedule and send recurring invoices via email with API integration",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "oauth2": {
+    "client_id": "1020532829824-tmuucjg6p4pr12l9v6fq3cb013e45uvm.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.send",
+      "https://www.googleapis.com/auth/userinfo.email"
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAps9+4KbZ1bjPV43xoDLYvSxYcKjB3tZ/0rnFULFM8Uf98rbSpYJQB8x+0Gzyu/9voorIfNu6iKL8iJ1gzwkmZ9vsJtVBLCBriPO5C8EW4TzerqikYZoBgaDqmCI3lkhclVWDIEzQtf9suY2Upjt9yoLS9CF/XowaqF0IYVFJ7diDfYsQKk1G8ToYkt71unMEKlk3n7r/nPY1JMriRYGBDPHI2i20WLM9rPs91Wz+VZwltPoWG24vabmdcK814vEUSdT+6k31xEH9p9DeK8DkUsSXD/Y8rSn/QIwzNOsX3f0q2z2am0Z8EeAOjeQKpttvblvYUGmj/1RpR64PtouwZQIDAQAB"
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate Extension Icons</title>
+</head>
+<body>
+    <h1>Generate Icons</h1>
+    <p>Right-click each canvas and "Save image as..." to download the icons.</p>
+    
+    <h2>16x16</h2>
+    <canvas id="icon16" width="16" height="16"></canvas>
+    
+    <h2>32x32</h2>
+    <canvas id="icon32" width="32" height="32"></canvas>
+    
+    <h2>48x48</h2>
+    <canvas id="icon48" width="48" height="48"></canvas>
+    
+    <h2>128x128</h2>
+    <canvas id="icon128" width="128" height="128"></canvas>
+    
+    <script>
+        function drawIcon(canvas) {
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#3B82F6');
+            gradient.addColorStop(1, '#2563EB');
+            
+            // Rounded rectangle background
+            const radius = size * 0.2;
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(size - radius, 0);
+            ctx.quadraticCurveTo(size, 0, size, radius);
+            ctx.lineTo(size, size - radius);
+            ctx.quadraticCurveTo(size, size, size - radius, size);
+            ctx.lineTo(radius, size);
+            ctx.quadraticCurveTo(0, size, 0, size - radius);
+            ctx.lineTo(0, radius);
+            ctx.quadraticCurveTo(0, 0, radius, 0);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Document icon
+            const padding = size * 0.15;
+            const docWidth = size * 0.6;
+            const docHeight = size * 0.7;
+            const docX = (size - docWidth) / 2;
+            const docY = (size - docHeight) / 2;
+            
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillRect(docX, docY, docWidth, docHeight);
+            
+            // Lines on document
+            if (size >= 32) {
+                ctx.strokeStyle = '#3B82F6';
+                ctx.lineWidth = Math.max(1, size / 32);
+                
+                const lineY1 = docY + docHeight * 0.35;
+                const lineY2 = docY + docHeight * 0.55;
+                const lineY3 = docY + docHeight * 0.75;
+                const lineX1 = docX + docWidth * 0.15;
+                const lineX2 = docX + docWidth * 0.85;
+                
+                ctx.beginPath();
+                ctx.moveTo(lineX1, lineY1);
+                ctx.lineTo(lineX2, lineY1);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(lineX1, lineY2);
+                ctx.lineTo(lineX2, lineY2);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(lineX1, lineY3);
+                ctx.lineTo(lineX2 - docWidth * 0.2, lineY3);
+                ctx.stroke();
+            }
+            
+            // Checkmark badge (only on larger icons)
+            if (size >= 48) {
+                const badgeSize = size * 0.35;
+                const badgeX = size - badgeSize * 0.7;
+                const badgeY = size - badgeSize * 0.7;
+                
+                // Badge circle
+                ctx.fillStyle = '#10B981';
+                ctx.beginPath();
+                ctx.arc(badgeX, badgeY, badgeSize / 2, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Checkmark
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = Math.max(2, size / 32);
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                
+                const checkSize = badgeSize * 0.5;
+                ctx.beginPath();
+                ctx.moveTo(badgeX - checkSize * 0.3, badgeY);
+                ctx.lineTo(badgeX - checkSize * 0.1, badgeY + checkSize * 0.25);
+                ctx.lineTo(badgeX + checkSize * 0.35, badgeY - checkSize * 0.35);
+                ctx.stroke();
+            }
+        }
+        
+        // Draw all icons
+        drawIcon(document.getElementById('icon16'));
+        drawIcon(document.getElementById('icon32'));
+        drawIcon(document.getElementById('icon48'));
+        drawIcon(document.getElementById('icon128'));
+    </script>
+</body>
+</html>
